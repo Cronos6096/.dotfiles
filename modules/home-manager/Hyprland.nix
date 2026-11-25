@@ -5,6 +5,9 @@
   ...
 }:
 with lib;
+let
+  dotfiles = "${config.home.homeDirectory}/.dotfiles/modules/home-manager/hyprland";
+in
 {
   config = mkIf config.moduli.home-manager.hyprland.enable {
     wayland.windowManager.hyprland = {
@@ -15,23 +18,23 @@ with lib;
     home = {
       file = {
         ".config/hypr/autostart.lua".source = mkForce (
-          config.lib.file.mkOutOfStoreSymlink ./hyprland/autostart.lua
+          config.lib.file.mkOutOfStoreSymlink "${dotfiles}/autostart.lua"
         );
-        ".config/hypr/env.lua".source = mkForce (config.lib.file.mkOutOfStoreSymlink ./hyprland/env.lua);
+        ".config/hypr/env.lua".source = mkForce (config.lib.file.mkOutOfStoreSymlink "${dotfiles}/env.lua");
         ".config/hypr/hyprland.lua".source = mkForce (
-          config.lib.file.mkOutOfStoreSymlink ./hyprland/hyprland.lua
+          config.lib.file.mkOutOfStoreSymlink "${dotfiles}/hyprland.lua"
         );
         ".config/hypr/looks.lua".source = mkForce (
-          config.lib.file.mkOutOfStoreSymlink ./hyprland/looks.lua
+          config.lib.file.mkOutOfStoreSymlink "${dotfiles}/looks.lua"
         );
         ".config/hypr/keybinds.lua".source = mkForce (
-          config.lib.file.mkOutOfStoreSymlink ./hyprland/keybinds.lua
+          config.lib.file.mkOutOfStoreSymlink "${dotfiles}/keybinds.lua"
         );
         ".config/hypr/monitors.lua".source = mkForce (
-          config.lib.file.mkOutOfStoreSymlink ./hyprland/monitors.lua
+          config.lib.file.mkOutOfStoreSymlink "${dotfiles}/monitors.lua"
         );
         ".config/pypr/config.toml".source = mkForce (
-          config.lib.file.mkOutOfStoreSymlink ./hyprland/pyprland.toml
+          config.lib.file.mkOutOfStoreSymlink "${dotfiles}/pyprland.toml"
         );
       };
 
