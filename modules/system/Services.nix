@@ -8,34 +8,34 @@ with lib;
 {
   config = mkIf config.moduli.system.services.enable {
 
-    nixpkgs.overlays = [
-      (_final: prev: {
-        libratbag = prev.libratbag.overrideAttrs (oldAttrs: {
-          version = "master-latest";
-
-          src = pkgs.fetchFromGitHub {
-            owner = "libratbag";
-            repo = "libratbag";
-            rev = "master";
-            sha256 = "sha256-0uRBbVI5GrXyUUvDlpa2w5djyRWMbl6rzpdOWR2TkPg=";
-          };
-
-          postPatch = (oldAttrs.postPatch or "") + ''
-            cat << 'EOF' > data/devices/logitech-g502-x-plus.device
-            [Device]
-            Name=Logitech G502 X PLUS
-            DeviceMatch=usb:046d:c547;usb:046d:c095;046d:c548;usb:046d:4099
-            DeviceType=mouse
-            Driver=hidpp20
-
-            [Driver/hidpp20]
-            DeviceIndex=1
-            Quirk=G502X_PLUS
-            EOF
-          '';
-        });
-      })
-    ];
+    # nixpkgs.overlays = [
+    #   (_final: prev: {
+    #     libratbag = prev.libratbag.overrideAttrs (oldAttrs: {
+    #       version = "master-latest";
+    #
+    #       src = pkgs.fetchFromGitHub {
+    #         owner = "libratbag";
+    #         repo = "libratbag";
+    #         rev = "master";
+    #         sha256 = "sha256-DzDe8ErX5ylWB2WEorrG1Q9jELQYQX+3K8Z10AfJGiU=";
+    #       };
+    #
+    #       postPatch = (oldAttrs.postPatch or "") + ''
+    #         cat << 'EOF' > data/devices/logitech-g502-x-plus.device
+    #         [Device]
+    #         Name=Logitech G502 X PLUS
+    #         DeviceMatch=usb:046d:c547;usb:046d:c095;046d:c548;usb:046d:4099
+    #         DeviceType=mouse
+    #         Driver=hidpp20
+    #
+    #         [Driver/hidpp20]
+    #         DeviceIndex=1
+    #         Quirk=G502X_PLUS
+    #         EOF
+    #       '';
+    #     });
+    #   })
+    # ];
 
     services = {
       upower.enable = true;

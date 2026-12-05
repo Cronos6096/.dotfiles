@@ -51,7 +51,6 @@ with lib;
 
   home-manager.users.andme.stylix.targets = {
     zen-browser.enable = mkIf config.home-manager.users.andme.moduli.home-manager.zen.enable false;
-    noctalia-shell.enable = mkIf config.home-manager.users.andme.moduli.home-manager.noctalia.enable true;
   };
 
   environment.systemPackages = [ pkgs.bibata-cursors ];

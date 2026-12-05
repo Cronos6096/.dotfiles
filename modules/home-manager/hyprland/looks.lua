@@ -1,5 +1,18 @@
-local active_border = "rgba(00bab3d0)"
-local inactive_border = "rgba(000000d0)"
+-- Stylix writes ~/.config/stylix/palette.json on every rebuild. Read it here
+local colors = {}
+do
+  local file = io.open(os.getenv("HOME") .. "/.config/stylix/palette.json", "r")
+  if file then
+    local data = file:read("*a")
+    file:close()
+    for name in data:gmatch('"(base%x%x)"%s*:') do
+      colors[name] = data:match('"' .. name .. '"%s*:%s*"(%x+)"')
+    end
+  end
+end
+
+local active_border = "rgba(" .. (colors.base0C or "aaaaaa") .. "d0)"
+local inactive_border = "rgba(" .. (colors.base00 or "000000") .. "d0)"
 
 local gaps_in = 0
 local gaps_out = 4
@@ -37,7 +50,6 @@ hl.config({
       enabled = true,
       size = 8,
       passes = 1,
-      vibrancy = 0.1696,
     },
   },
 
