@@ -9,6 +9,8 @@
     prismlauncher
     vesktop
     easyeffects
+    solidcraft
+    amethyst-mod-manager
 
     # File manager e KDE
     kdePackages.breeze-icons

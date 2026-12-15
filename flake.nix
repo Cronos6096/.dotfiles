@@ -69,11 +69,6 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    droidspaces = {
-      url = "github:ravindu644/Droidspaces-OSS";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = inputs@{ self, ... }: import ./outputs.nix { inherit inputs self; };
