@@ -9,6 +9,7 @@
     ./disko.nix
     ./services.nix
     ./nixflix.nix
+    ./books.nix
   ];
 
   networking = {
@@ -27,6 +28,7 @@
       allowedTCPPorts = [
         80
         443
+        3000
         5353
         6881
         8282

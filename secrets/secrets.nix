@@ -22,4 +22,9 @@ in
   "nixflix/rtorrent-username.age".publicKeys = users;
   "nixflix/rtorrent-password.age".publicKeys = users;
   "nixflix/qbittorrent-password.age".publicKeys = users;
+
+  "bookorbit/postgres-password.age".publicKeys = users;
+  "bookorbit/jwt-secret.age".publicKeys = users;
+  "bookorbit/setup-token.age".publicKeys = users;
+  "bookorbit/book-request-key.age".publicKeys = users;
 }

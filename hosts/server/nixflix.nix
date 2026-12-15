@@ -43,6 +43,40 @@ let
     "sonarr"
     "torrent"
   ];
+
+  badExtensions = [
+    "*.exe"
+    "*.scr"
+    "*.bat"
+    "*.cmd"
+    "*.com"
+    "*.pif"
+    "*.msi"
+    "*.msp"
+    "*.msix"
+    "*.msu"
+    "*.appx"
+    "*.appxbundle"
+    "*.vbs"
+    "*.vbe"
+    "*.vb"
+    "*.js"
+    "*.jse"
+    "*.wsf"
+    "*.wsh"
+    "*.ps1"
+    "*.psm1"
+    "*.hta"
+    "*.cpl"
+    "*.dll"
+    "*.lnk"
+    "*.url"
+    "*.reg"
+    "*.scf"
+    "*.jar"
+    "*.gadget"
+    "*.application"
+  ];
 in
 {
   imports = [ inputs.nixflix.nixosModules.default ];
@@ -233,9 +267,27 @@ in
       enable = true;
       subdomain = "torrent";
       password._secret = config.age.secrets.nixflix-qbittorrent-password.path;
+      # qBittorrent categories. This option replaces nixflix's default map,
+      # so the existing *arr categories are repeated here unchanged.
+      categories = {
+        radarr = "/data/downloads/torrent/radarr";
+        sonarr = "/data/downloads/torrent/sonarr";
+        sonarr-anime = "";
+        lidarr = "";
+        prowlarr = "/data/downloads/torrent/prowlarr";
+        bookorbit = "/data/downloads/torrent/bookorbit";
+      };
       serverConfig = {
         LegalNotice.Accepted = true;
-        BitTorrent.Session.Port = 6881;
+        BitTorrent = {
+          Session = {
+            Port = 6881;
+            ExcludedFileNames = lib.concatStringsSep ", " badExtensions;
+            GlobalMaxInactiveSeedingMinutes = 15;
+            ShareLimitAction = "Remove";
+          };
+          ExcludedFileNamesEnabled = true;
+        };
         Preferences.WebUI = {
           Address = "*";
           Username = "admin";
