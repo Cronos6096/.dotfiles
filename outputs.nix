@@ -80,17 +80,6 @@ in
           inputs.disko.nixosModules.disko
         ];
     };
-
-    tablet = nixOS {
-      system = "aarch64-linux";
-      modules =
-        commonModules
-        ++ [
-          "${self}/hosts/tablet"
-          "${self}/hosts/tablet/home-manager.nix"
-        ]
-        ++ stylixModules;
-    };
   };
 
   packages = lib.genAttrs systems (

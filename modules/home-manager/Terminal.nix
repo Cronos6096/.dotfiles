@@ -13,7 +13,6 @@ let
     rebuild = "nh os switch ~/.dotfiles/ -H GiovanGianFranco --update";
     rb = "rebuild";
     rbsrv = "nixos-rebuild switch --flake ~/.dotfiles/#server --build-host root@192.168.1.167 --target-host root@192.168.1.167 --sudo --use-substitutes";
-    rbpad = "nixos-rebuild switch --flake ~/.dotfiles/#tablet --build-host root@Oneplus-Pad-4.local --target-host root@Oneplus-Pad-4.local";
     rbc = "rebuild && clean";
     rebuildnoup = "nh os switch ~/.dotfiles/ -H GiovanGianFranco";
     clean = "nh clean all";
