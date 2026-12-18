@@ -8,7 +8,7 @@ with lib;
 let
   kittyShell = pkgs.writeShellScript "kitty-zellij-shell" ''
     if [ -z "''${ZELLIJ:-}" ]; then
-      exec ${getExe pkgs.zellij} attach --create main
+      exec ${getExe pkgs.zellij} attach --create --force-run-commands main
     fi
     exec ${getExe pkgs.fish}
   '';
