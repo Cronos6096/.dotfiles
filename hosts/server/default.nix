@@ -10,6 +10,8 @@
     ./services.nix
     ./nixflix.nix
     ./books.nix
+    ./tailscale.nix
+    ./dashboard.nix
   ];
 
   networking = {
