@@ -7,17 +7,6 @@
 let
   domain = "casindra.duckdns.org";
 
-  lanOnly = ''
-    allow 127.0.0.1;
-    allow ::1;
-    allow 10.0.0.0/8;
-    allow 172.16.0.0/12;
-    allow 192.168.0.0/16;
-    allow fc00::/7;
-    allow fe80::/10;
-    deny all;
-  '';
-
   mediaDir = "/data/media";
   downloadsDir = "/data/downloads";
 in
@@ -130,7 +119,7 @@ in
 
   virtualisation.oci-containers.containers = {
     bookorbit = {
-      image = "ghcr.io/bookorbit/bookorbit:3.11.0";
+      image = "ghcr.io/bookorbit/bookorbit:latest@sha256:35efa51e56a50dc37df2d864da497395f3900cf8dd747ce8d8dc12e721b3d898";
       autoStart = true;
       environment = {
         TZ = "Europe/Rome";
@@ -193,13 +182,12 @@ in
     "bookorbit.${domain}" = {
       forceSSL = true;
       useACMEHost = domain;
-      extraConfig = lanOnly;
       locations."/" = {
         proxyPass = "http://127.0.0.1:3000";
         recommendedProxySettings = true;
         proxyWebsockets = true;
         extraConfig = ''
-          client_max_body_size 0;
+          client_max_body_size 2g;
           proxy_buffering off;
         '';
       };

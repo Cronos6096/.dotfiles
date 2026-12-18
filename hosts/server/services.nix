@@ -18,7 +18,7 @@
     backend = "docker";
     containers = {
       home-assistant = {
-        image = "ghcr.io/home-assistant/home-assistant:stable";
+        image = "ghcr.io/home-assistant/home-assistant:stable@sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d";
         autoStart = true;
 
         environment = {
