@@ -47,7 +47,6 @@
     "fs.file-max" = 524288;
   };
   boot.loader.timeout = 0;
-  boot.kernelParams = [ "video=1920x1080@144" ];
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/b93d1662-1ce3-4bf0-ac5d-25998cb4b0ec";

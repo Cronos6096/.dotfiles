@@ -7,6 +7,7 @@
   home-manager = {
     extraSpecialArgs = { inherit inputs; };
     useGlobalPkgs = true;
+    backupFileExtension = "hm-backup";
 
     users.andme = {
       imports = [

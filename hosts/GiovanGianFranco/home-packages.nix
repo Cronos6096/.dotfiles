@@ -35,6 +35,7 @@
     qbittorrent-enhanced
     yazi
     androidenv.androidPkgs.platform-tools
+    tailscale
 
     # code
     github-cli
