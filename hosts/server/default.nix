@@ -12,6 +12,7 @@
     ./books.nix
     ./tailscale.nix
     ./dashboard.nix
+    ./pelican.nix
   ];
 
   networking = {

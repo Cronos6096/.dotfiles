@@ -27,4 +27,7 @@ in
   "bookorbit/jwt-secret.age".publicKeys = users;
   "bookorbit/setup-token.age".publicKeys = users;
   "bookorbit/book-request-key.age".publicKeys = users;
+
+  "pelican/app-key.age".publicKeys = users;
+  "pelican/wings.yml.age".publicKeys = users;
 }
