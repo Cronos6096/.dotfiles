@@ -49,22 +49,6 @@
     };
   };
 
-  systemd.network.networks = {
-    "99-ethernet-default-dhcp" = {
-      networkConfig = {
-        MulticastDNS = "yes";
-        DNS = [
-          "9.9.9.9"
-          "149.112.112.112"
-          "2620:fe::fe"
-          "2620:fe::9"
-        ];
-      };
-      dhcpV4Config.UseDNS = false;
-      dhcpV6Config.UseDNS = false;
-    };
-  };
-
   time.timeZone = "Europe/Rome";
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
