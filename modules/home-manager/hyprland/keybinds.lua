@@ -88,9 +88,20 @@ hl.bind(mainMod .. "+ CTRL + S", hl.dsp.exec_cmd("hyprshot -m window"))
 hl.bind(mainMod .. "+ ALT + S", hl.dsp.exec_cmd("hyprshot -m output"))
 hl.bind(mainMod .. "+ CTRL + SHIFT + S", hl.dsp.exec_cmd("hyprshot -m region"))
 
--- Scroll through existing workspaces with mainMod + scroll
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "m+1" }))
-hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "m-1" }))
+-- Zoom around the cursor with mainMod + scroll
+local MIN_ZOOM = 1.0
+local MAX_ZOOM = 10.0
+local function zoom(factor)
+  return function()
+    local current = hl.get_config("cursor.zoom_factor") or MIN_ZOOM
+    local next_factor = current * factor
+    next_factor = math.max(MIN_ZOOM, math.min(MAX_ZOOM, next_factor))
+    hl.config({ cursor = { zoom_factor = next_factor } })
+  end
+end
+
+hl.bind(mainMod .. " + mouse_up", zoom(1.2))
+hl.bind(mainMod .. " + mouse_down", zoom(0.8))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })

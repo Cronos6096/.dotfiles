@@ -6,6 +6,15 @@ require("looks")
 require("monitors")
 
 hl.config({
+  cursor = {
+    zoom_disable_aa = true,
+  },
+
+  binds = {
+    pass_mouse_when_bound = false,
+    scroll_event_delay = 0,
+  },
+
   -- Layouts
   scrolling = {
     fullscreen_on_one_column = true,
