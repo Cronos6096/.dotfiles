@@ -8,6 +8,8 @@ let
     allow 127.0.0.1;
     allow ::1;
     allow 192.168.1.0/24;
+    allow 100.64.0.0/10;
+    allow fc00::/7;
     deny all;
   '';
 in
