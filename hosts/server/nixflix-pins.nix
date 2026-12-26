@@ -2,7 +2,7 @@
   manifestHashes = {
     IAmParadox = "sha256-Idybc1kQxm/85FBVfh2zicR6cmzdattDJTw2mnCgmUs=";
     SeerrFin = "sha256-sd/o/GQaUr527SRoQYNFstDy3qXAcA64Uch9PCJ04po=";
-    IntroSkipper = "sha256-weyxCtZOtMn8Ab6u3UJwBb/6hwbu/UucrZD7objqRhU=";
+    IntroSkipper = "sha256-9kJRa1tqUo92b42S6LGWnWHunDJ5UhkhQ4bXc13qRjk=";
   };
 
   plugins = {
