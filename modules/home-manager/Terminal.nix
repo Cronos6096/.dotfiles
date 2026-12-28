@@ -1,6 +1,5 @@
 {
   pkgs,
-  inputs,
   lib,
   config,
   ...
@@ -111,7 +110,7 @@ in
       bat
       eza
       fd
-      inputs.nix-alien.packages.${pkgs.system}.default
+      nix-alien
       devenv
 
       unp
