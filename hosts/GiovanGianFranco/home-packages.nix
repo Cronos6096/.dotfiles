@@ -2,6 +2,12 @@
   pkgs,
   ...
 }:
+let
+  lutris-free = pkgs.lutris.override {
+    steamSupport = false;
+    extraPkgs = p: [ p.icu77 ];
+  };
+in
 {
   home.packages = with pkgs; [
     ckan
