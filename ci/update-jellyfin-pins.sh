@@ -12,14 +12,6 @@ export NIX_CONFIG="${NIX_CONFIG:-experimental-features = nix-command flakes}"
 ABI="$(jq -r .jellyfinAbi "$CFG")"
 [[ -n "$ABI" && "$ABI" != "null" ]] || { echo "jellyfinAbi missing in $CFG" >&2; exit 1; }
 
-# Pad the ABI to three components (12.4 -> 12.4.0) for release-asset matching.
-ABI_TRIPLE="$(jq -rn --arg v "$ABI" '$v | split(".") + [0,0,0] | .[0:3] | join(".")')"
-
-# nix store prefetch-file --json prints { url, hash (SRI), storePath }.
-checksum() {
-  nix store prefetch-file --json "$1" | jq -r .hash
-}
-
 checksum_unpacked() {
   nix store prefetch-file --unpack --json "$1" | jq -r .hash
 }

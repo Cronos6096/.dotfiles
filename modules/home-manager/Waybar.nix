@@ -56,7 +56,6 @@ with lib;
                 ""
               ];
             };
-            on-click = "pavucontrol";
           };
           "battery" = {
             states = {

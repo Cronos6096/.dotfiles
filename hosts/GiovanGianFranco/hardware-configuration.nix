@@ -36,8 +36,8 @@
     }
   ];
 
-  # Hibernation
-  boot.resumeDevice = lib.mkDefault "/dev/disk/by-uuid/b93d1662-1ce3-4bf0-ac5d-25998cb4b0ec";
+  # Hibernation is discovered by systemd at runtime via the
+  # HibernateLocation EFI variable, including the swapfile offset.
 
   hardware.bluetooth.package = pkgs.bluez-experimental;
 

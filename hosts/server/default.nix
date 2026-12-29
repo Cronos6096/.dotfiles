@@ -60,10 +60,6 @@
     flake = "github:Cronos6096/.dotfiles#server";
     # `--upgrade` only updates channels, which this host does not use.
     upgrade = false;
-    flags = [
-      "--update-input"
-      "nixpkgs"
-    ];
     runGarbageCollection = true;
   };
 

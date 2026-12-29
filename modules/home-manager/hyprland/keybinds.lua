@@ -63,7 +63,13 @@ hl.bind(mainMod .. "+ CTRL + J", hl.dsp.exec_cmd("hyprctl dispatch resizeactive 
 hl.bind(mainMod .. "+ F", hl.dsp.window.fullscreen({ "fullscreen" }))
 hl.bind(mainMod .. "+ SHIFT + F", hl.dsp.window.fullscreen({ "maximised" }))
 
-hl.bind(mainMod .. "+" .. "C", hl.dsp.window.center())
+hl.bind(mainMod .. "+" .. "C", function()
+  if hl.get_config("general.layout") == "scrolling" then
+    hl.dispatch(hl.dsp.layout("colresize +conf"))
+  else
+    hl.dispatch(hl.dsp.window.center())
+  end
+end)
 hl.bind(mainMod .. "+" .. "Z", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. "+" .. "Y", hl.dsp.window.close())
 
@@ -75,7 +81,6 @@ hl.bind(mainMod .. "+" .. "X", function()
 end)
 hl.bind(mainMod .. "+" .. "period", hl.dsp.layout("consume_or_expel next"))
 hl.bind(mainMod .. "+" .. "comma", hl.dsp.layout("consume_or_expel prev"))
-hl.bind(mainMod .. "+" .. "C", hl.dsp.layout("colresize +conf"))
 
 -- Cycle windows
 hl.bind("SUPER + Tab", function()

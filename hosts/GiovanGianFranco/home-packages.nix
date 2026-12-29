@@ -14,7 +14,6 @@ in
     ckan
     lutris-free
     prismlauncher
-    vesktop
     easyeffects
     inputs.solidcraft.packages.${pkgs.stdenv.hostPlatform.system}.solidcraft
     amethyst-mod-manager

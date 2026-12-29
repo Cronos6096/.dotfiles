@@ -9,7 +9,7 @@
   ];
 
   home.sessionVariables = {
-    BROWSER = "zen";
+    BROWSER = "zen-beta";
     TERMINAL = "kitty";
     XDG_CURRENT_DESKTOP = "Hyprland";
     XDG_SESSION_DESKTOP = "Hyprland";

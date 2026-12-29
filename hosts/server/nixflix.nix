@@ -26,15 +26,37 @@ let
       stripRoot = false;
     };
 
-  lanOnly = ''
-    allow 127.0.0.1;
-    allow ::1;
-    allow 10.0.0.0/8;
-    allow 172.16.0.0/12;
-    allow 192.168.0.0/16;
-    allow fc00::/7;
-    allow fe80::/10;
-    deny all;
+  lanOnly = import ./lanOnly.nix;
+
+  # Compute the qBittorrent WebUI hash at service start so the derived hash is
+  # not committed to Git and always matches the agenix secret.
+  qbittorrentConfigScript = pkgs.writeScript "qbittorrent-config-secret" ''
+    #!${pkgs.python3.interpreter}
+    import base64
+    import hashlib
+    import os
+    import sys
+
+    secret_path, config_path = sys.argv[1:3]
+    with open(secret_path, "rb") as secret_file:
+        password = secret_file.read().rstrip(b"\n")
+
+    salt = os.urandom(16)
+    digest = hashlib.pbkdf2_hmac("sha512", password, salt, 100000, 64)
+    value = "@ByteArray(" + base64.b64encode(salt).decode("ascii") + ":" + base64.b64encode(digest).decode("ascii") + ")"
+    key_line = r"WebUI\Password_PBKDF2=" + value
+
+    with open(config_path, encoding="utf-8") as config_file:
+        lines = config_file.read().splitlines()
+    lines = [line for line in lines if not line.startswith(r"WebUI\Password_PBKDF2=")]
+    try:
+        index = lines.index("[Preferences]") + 1
+    except ValueError:
+        lines.extend(["[Preferences]", key_line])
+    else:
+        lines.insert(index, key_line)
+    with open(config_path, "w", encoding="utf-8") as config_file:
+        config_file.write("\n".join(lines) + "\n")
   '';
 
   restrictedSubdomains = [
@@ -291,11 +313,14 @@ in
         Preferences.WebUI = {
           Address = "*";
           Username = "admin";
-          Password_PBKDF2 = "@ByteArray(e2hJ3Uz+kVA4f4dRajtXmQ==:KwMQW9U+eF6drlm1ZsfHWylDQncFaqcSZk9bPTamT208NQj3aJrV3+JU5quyKIczylNXpKFoyyVQ2IQ6akUHHA==)";
         };
       };
     };
   };
+
+  systemd.services.qbittorrent.serviceConfig.ExecStartPre = lib.mkAfter [
+    "+${qbittorrentConfigScript} ${config.age.secrets.nixflix-qbittorrent-password.path} ${config.services.qbittorrent.profileDir}/qBittorrent/config/qBittorrent.conf"
+  ];
 
   systemd.services.seerr.environment.HOST = lib.mkForce "0.0.0.0";
   systemd.services.jellyfin.environment.LIBVA_DRIVER_NAME = "iHD";

@@ -2,18 +2,20 @@
   pkgs,
   lib,
   config,
+  osConfig,
   ...
 }:
 with lib;
 let
+  hostName = osConfig.networking.hostName;
   shellAliases = {
     ls = "eza";
     ff = "fastfetch";
-    rebuild = "nh os switch ~/.dotfiles/ -H GiovanGianFranco --update";
+    rebuild = "nh os switch ~/.dotfiles/ -H ${hostName} --update";
     rb = "rebuild";
     rbsrv = "nixos-rebuild switch --flake ~/.dotfiles/#server --build-host root@192.168.1.167 --target-host root@192.168.1.167 --sudo --use-substitutes";
     rbc = "rebuild && clean";
-    rebuildnoup = "nh os switch ~/.dotfiles/ -H GiovanGianFranco";
+    rebuildnoup = "nh os switch ~/.dotfiles/ -H ${hostName}";
     clean = "nh clean all";
     cdconf = "z ~/.dotfiles";
     v = "nvim";

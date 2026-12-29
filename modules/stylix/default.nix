@@ -29,17 +29,17 @@ with lib;
     fonts = {
       serif = {
         package = pkgs.nerd-fonts.jetbrains-mono;
-        name = "JetBrainsMono Mono Nerd Font";
+        name = "JetBrainsMono Nerd Font";
       };
 
       sansSerif = {
         package = pkgs.nerd-fonts.jetbrains-mono;
-        name = "JetBrainsMono Mono Nerd Font";
+        name = "JetBrainsMono Nerd Font";
       };
 
       monospace = {
         package = pkgs.nerd-fonts.jetbrains-mono;
-        name = "JetBrainsMono Mono Nerd Font";
+        name = "JetBrainsMono Nerd Font Mono";
       };
 
       emoji = {
