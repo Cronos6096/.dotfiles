@@ -1,5 +1,6 @@
 {
   pkgs,
+  inputs,
   ...
 }:
 let
@@ -15,7 +16,7 @@ in
     prismlauncher
     vesktop
     easyeffects
-    solidcraft
+    inputs.solidcraft.packages.${pkgs.stdenv.hostPlatform.system}.solidcraft
     amethyst-mod-manager
 
     # File manager e KDE
@@ -56,7 +57,7 @@ in
     python3
 
     # documets
-    libreoffice-qt
+    # libreoffice-qt
     hunspell
     hunspellDicts.it_IT
     zathura

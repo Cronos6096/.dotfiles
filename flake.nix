@@ -69,6 +69,11 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    solidcraft = {
+      url = "github:bherbruck/solidcraft";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ self, ... }: import ./outputs.nix { inherit inputs self; };
